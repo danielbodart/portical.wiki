@@ -1,7 +1,6 @@
 I wanted to give a mini experience report on building a tool by pairing with AI (in this case mainly ChatGPT 4 + a little Copilot).
 
-The tool is very niche and not very interesting for 99% of the world but I'll link here so that it is real!
-https://github.com/danielbodart/portical
+The tool is very niche and not very interesting for 99% of the world but I thought the experience report might be more interesting to people.
 
 I paired with ChatGPT for the following:
 * Write the code (first in Go, then later I rewrote it in bash - the Go never got checked in)
