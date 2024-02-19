@@ -17,7 +17,8 @@ Debugging with ChatGPT most of the time was excellent, even if 50% of the issues
 
 ## Lines of code
 
-```$ cloc . --exclude-dir=.idea
+```
+$ cloc . --exclude-dir=.idea
        6 text files.
        6 unique files.                              
        2 files ignored.
@@ -36,7 +37,8 @@ SUM:                              5             83              0            289
 ```
 ## Project Cost estimates:
 
-```$ scc
+```
+$ scc
 ───────────────────────────────────────────────────────────────────────────────
 Language                 Files     Lines   Blanks  Comments     Code Complexity
 ───────────────────────────────────────────────────────────────────────────────
