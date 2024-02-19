@@ -15,7 +15,7 @@ Overall I'd estimate the project was about 2 weeks worth of work. COCOMO model t
 I did write a LOT of prompts to get the result I wanted. (The chat transcript is 2700 lines long of request and response with code etc).
 Debugging with ChatGPT most of the time was excellent, even if 50% of the issues where created by ChatGPT in the first place, but then the speed of code output was close to 90% faster: think I'd write a sentence or two, past in some previous code and maybe an error message and then with a second or so I'd get back an answer. Then I'd normally iterate 2-3 to get the answer I really wanted (not introduction unnecessary complexity / dependencies etc)
 
-Stats for that way inclined:
+## Lines of code
 
 ```$ cloc . --exclude-dir=.idea
        6 text files.
@@ -32,8 +32,9 @@ YAML                              2              4              0             38
 Dockerfile                        1              3              0              7
 --------------------------------------------------------------------------------
 SUM:                              5             83              0            289
---------------------------------------------------------------------------------```
-
+--------------------------------------------------------------------------------
+```
+## Project Cost estimates:
 
 ```$ scc
 ───────────────────────────────────────────────────────────────────────────────
