@@ -8,11 +8,11 @@ I paired with ChatGPT for the following:
 * The README (docs) 
 * The logo design.
 
-I'd estimate I spent about 4-5 days over evenings and weekends, it was at the very least a 50% reduction in my work load but possible as high as 75% of the text was written by ChatGPT. (there were a lot of iterations didn't get commited)
+I'd estimate I spent about 4-5 days over evenings and weekends, it was at the very least a 50% reduction in my work load but possible as high as 75% of the text was written by ChatGPT. (there were a lot of iterations didn't get committed)
 
 Overall I'd estimate the project was about 2 weeks worth of work. COCOMO model thinks it's more like 2 month (see scc report below) or about $7k
 
-I did write a LOT of prompts to get the result I wanted. (The chat transcript is 2700 lines long of request and response with code etc).
+I did write a LOT of prompts to get the result I wanted. (The chat transcript is 2700 lines long of request and response with code etc -see other page).
 Debugging with ChatGPT most of the time was excellent, even if 50% of the issues where created by ChatGPT in the first place, but then the speed of code output was close to 90% faster: think I'd write a sentence or two, past in some previous code and maybe an error message and then with a second or so I'd get back an answer. Then I'd normally iterate 2-3 to get the answer I really wanted (not introduction unnecessary complexity / dependencies etc)
 
 ## Lines of code
