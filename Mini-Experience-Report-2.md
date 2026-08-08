@@ -68,8 +68,7 @@ Other numbers:
 | --- | --- | --- |
 | Image size | 396 MB | 102 MB |
 | Architectures | amd64 | amd64 + arm64 |
-| External binaries | `docker`, `upnpc`, `bash` | none |
-| Runtime dependencies | — | none |
+| Dependencies | `docker`, `upnpc`, `bash` | none |
 | Tests | 0 | 173 (125ms) |
 | Test:source ratio | — | 0.96:1 |
 
