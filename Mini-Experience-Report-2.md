@@ -37,26 +37,6 @@ SUM:                            31            640            917           3241
 -------------------------------------------------------------------------------
 ```
 
-And `scc` for the cost model. Before, at the last Bash commit:
-
-```
-───────────────────────────────────────────────────────────────────────────────
-Language            Files       Lines    Blanks  Comments       Code Complexity
-───────────────────────────────────────────────────────────────────────────────
-YAML                    2          42         4         0         38          0
-BASH                    1         177        29        18        130         23
-Dockerfile              1          10         3         0          7          2
-Markdown                1         195        52         0        143          0
-───────────────────────────────────────────────────────────────────────────────
-Total                   5         424        88        18        318         25
-───────────────────────────────────────────────────────────────────────────────
-Estimated Cost to Develop (organic) $8,112
-Estimated Schedule Effort (organic) 2.21 months
-Estimated People Required (organic) 0.33
-───────────────────────────────────────────────────────────────────────────────
-```
-
-After:
 
 ```
 ───────────────────────────────────────────────────────────────────────────────
@@ -92,42 +72,6 @@ Other numbers:
 | Tests | 0 | 173 (125ms) |
 | Test:source ratio | — | 0.96:1 |
 
-## The bit that surprised me
-
-**The best architectural decisions in this session were mine, and they were all corrections.**
-
-The first plan I was given kept `upnpc` and only replaced the Docker CLI. I said if we're going to the HTTP API for Docker, go all in and drop `upnpc` too. That turned out to be the single highest-leverage change: it removed the self-`docker run` recursion, the miniupnpc dependency, and — because the gateway became an HTTP conversation like any other — it made the router mockable.
-
-Then I suggested treating HTTP as a uniform interface: a function from request to response. That collapsed the real Docker client, the real UPnP client, and both fakes into one type, so the entire daemon can be driven in memory with no server, no port and no router. The test suite runs in 125ms because of it. I've been writing code this way for twenty years; the model took the idea immediately, but it didn't propose it.
-
-Later it wanted to try a UPnP call from the host, catch error code 718, and retry from inside the container's network. I said just decide from the network type. It agreed and — this is the useful part — found a better reason than I had: 718 also means a genuine port conflict, so the heuristic would have started a container to retry something no retry could fix, and buried the real error.
-
-And when I asked an idle question about what happens to an active game when a UPnP lease expires, it turned out lease renewal was implemented as delete-then-add. On a live game server that unforwards the port on a schedule: existing players carry on (the router's connection tracking holds them up) but nobody new can join, with nothing in any log to explain it. That bug was found by a question, not by a test.
-
-Four significant improvements, all from pushing back. If I'd said "yes, fine" to everything I'd have shipped something noticeably worse.
-
-## What it got wrong
-
-Worth recording, because "AI wrote it all and it was perfect" is not what happened.
-
-- It **bundled unrelated changes** into one edit and I had to stop it and ask what it was doing. Its explanation was correct, but I shouldn't have had to ask.
-- Two of its file edits **silently failed to match**, so it spent several rounds debugging code it thought it had fixed and hadn't. It caught this itself eventually and switched to an editing tool that errors on mismatch, but that's a self-inflicted detour.
-- It introduced a genuinely dangerous bug: because every Portical writes the same description prefix, a second instance saw the first's rules, found no local container wanting them, and deleted them. Its own dry run from my laptop proposed removing all eight of my live forwards, including running game servers. It caught it, but it wrote it.
-
-## The thing that made the difference
-
-Testing against real hardware, not fakes.
-
-The unit tests were green long before the software worked. Four separate bugs only appeared when it was pointed at my actual OpenWrt router and my actual server:
-
-1. The cross-host delete problem above, found by a dry run from the wrong machine.
-2. An unread HTTP response body desynchronising the keep-alive connection to the Docker socket, so the *next* request came back empty. The relay container worked perfectly and its output vanished.
-3. Reading container logs after `/wait` racing with the log flush.
-4. SSDP discovery taking the first reply and giving up — my network has a device that claims to be an internet gateway and forwards nothing, which is why I've always had to set the root URL by hand. Two and a half years of mild annoyance explained in about thirty seconds.
-
-It also found `secure_mode` is on by default in OpenWrt's miniupnpd, which only lets a client create a mapping pointing at its own address — the actual reason the Bash version had that strange `docker run --network container:X` trick in it. Nobody had written that down, including me, and I wrote it.
-
-The whole thing was tested against my production server while seven game servers, Plex, Home Assistant and Traefik were running on it, and finished byte-identical to how it started.
 
 ## Compared to 2024
 
