@@ -2,8 +2,6 @@ Two and a half years ago I wrote a [mini experience report](Mini-Experience-Repo
 
 The interesting number is that the rewrite took **1 hour 41 minutes** of wall clock but even more intersting is that I kicked off the session with maybe **3 minutes of me talking** and that was it! So in a single session it shipped: 15 commits, 173 tests, a multi-arch image published to Docker Hub, four issues and a pull request closed, and my own server upgraded to it.
 
-The less interesting but more honest number is that I was in the room for all 101 minutes, and the decisions that mattered were mine.
-
 ## What actually got done
 
 The Bash version had been quietly broken for a long time:
