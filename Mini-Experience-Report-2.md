@@ -8,7 +8,7 @@ The Bash version had been quietly broken for a long time:
 
 - It decided whether a port forward already existed by looking for its description in `upnpc -l` output. Routers rewrite and truncate descriptions, so on a lot of routers **every rule looked missing and got deleted and re-added every 15 seconds** — sometimes dropping live connections (not always). That was [#6](https://github.com/danielbodart/portical/issues/6), open for 22 months.
 - It never removed a forward when a container stopped ([#2](https://github.com/danielbodart/portical/issues/2)).
-- It read a container's network with a Go template that concatenated every network name with no separator, so anything on more than one network failed with `Unsupported network driver: ` ([#1](https://github.com/danielbodart/portical/issues/1)).
+- It read a container's network that concatenated every network name with no separator, so anything on more than one network failed with `Unsupported network driver: ` ([#1](https://github.com/danielbodart/portical/issues/1)).
 - It exited the whole process on any failure, so one rule the router refused took down every forward on the host.
 - The CI had been silently failing at checkout for two years. The published image was frozen at June 2024.
 
