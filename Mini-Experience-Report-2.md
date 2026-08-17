@@ -1,6 +1,6 @@
 Two and a half years ago I wrote a [mini experience report](Mini-Experience-Report) about building Portical by pairing with ChatGPT 4. This is the follow-up: the same project, rewritten from Bash to TypeScript, pairing with Claude Code (Opus 5).
 
-The interesting number is that the rewrite took **1 hour 41 minutes** of wall clock, in a single session, and shipped: 15 commits, 173 tests, a multi-arch image published to Docker Hub, four issues and a pull request closed, and my own server upgraded to it.
+The interesting number is that the rewrite took **1 hour 41 minutes** of wall clock but even more intersting is that I kicked off the session with maybe **3 minutes of me talking** and that was it! So in a single session it shipped: 15 commits, 173 tests, a multi-arch image published to Docker Hub, four issues and a pull request closed, and my own server upgraded to it.
 
 The less interesting but more honest number is that I was in the room for all 101 minutes, and the decisions that mattered were mine.
 
