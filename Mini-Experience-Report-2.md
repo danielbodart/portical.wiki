@@ -8,7 +8,7 @@ The less interesting but more honest number is that I was in the room for all 10
 
 The Bash version had been quietly broken for a long time:
 
-- It decided whether a port forward already existed by looking for its description in `upnpc -l` output. Routers rewrite and truncate descriptions, so on a lot of routers **every rule looked missing and got deleted and re-added every 15 seconds** — dropping live connections each time. That was [#6](https://github.com/danielbodart/portical/issues/6), open for 22 months.
+- It decided whether a port forward already existed by looking for its description in `upnpc -l` output. Routers rewrite and truncate descriptions, so on a lot of routers **every rule looked missing and got deleted and re-added every 15 seconds** — sometimes dropping live connections (not always). That was [#6](https://github.com/danielbodart/portical/issues/6), open for 22 months.
 - It never removed a forward when a container stopped ([#2](https://github.com/danielbodart/portical/issues/2)).
 - It read a container's network with a Go template that concatenated every network name with no separator, so anything on more than one network failed with `Unsupported network driver: ` ([#1](https://github.com/danielbodart/portical/issues/1)).
 - It exited the whole process on any failure, so one rule the router refused took down every forward on the host.
@@ -58,9 +58,9 @@ Estimated People Required (organic) 1.48
 ───────────────────────────────────────────────────────────────────────────────
 ```
 
-COCOMO reckons $93k and 5.6 months. It took 101 minutes. I don't think that ratio means anything except that COCOMO was never designed for this, and I'd treat any "AI productivity multiplier" derived from it with suspicion — including mine.
+COCOMO reckons $93k and 5.6 months. It took 101 minutes. COCOMO was designed for Waterfall, with Agile I normally see it be 50% less time and cost.
 
-A more useful comparison: 130 lines of Bash became 2,191 lines of TypeScript, plus 2,112 lines of tests. **That is 10x more code.** Some of that is real (no dependencies, three bugs fixed, cases the Bash version never handled), some is the natural verbosity of a typed language, and some is comments — 20% of the TypeScript is comment lines, because I asked for the *why* to be written down rather than the *what*.
+A more useful comparison: 130 lines of Bash became 2,191 lines of TypeScript, plus 2,112 lines of tests. **That is 10x more code.** Some of that is real (no dependencies, three bugs fixed, cases the Bash version never handled), some is the natural verbosity of a typed language, and some is comments — 20% of the TypeScript is comment lines, because agents prefer that (I don't but I'm happy to let that go)
 
 Other numbers:
 
@@ -77,8 +77,8 @@ Other numbers:
 
 In 2024 I estimated 4–5 days of evenings and weekends, maybe a 50–75% reduction in effort, with a 2,700-line chat transcript and "50% of the issues were created by ChatGPT in the first place".
 
-This time it was one session of 101 minutes and about 16 messages from me. The difference isn't that the model is a better writer — it's that it can *run things*. In 2024 I was the hands: copying code out of a chat window, running it, pasting errors back. This time it ran the tests, built the images, SSH'd to the router, read the firewall rules, pushed to CI, watched the build, and checked the result. Almost every real bug was found by it doing something and looking at what happened.
+This time it was one session of 101 minutes and about 16 messages from me. The difference is not just that the model is a better — it's also that it can *run things*. In 2024 I was the hands: copying code out of a chat window, running it, pasting errors back. This time it ran the tests, built the images, SSH'd to the router, read the firewall rules, pushed to CI, watched the build, and checked the result. Almost every real bug was found by it doing something and looking at what happened.
 
-The failure rate feels lower than the "50% of issues were self-created" from last time, but it is not zero, and the mistakes are subtler. Nothing in this session was as obvious as a syntax error. A rule that silently deletes another host's port forwards, or a renewal that unforwards a live port twice a day, are the kind of thing that looks completely fine in review and only shows up when you run it somewhere real.
+The failure rate was a lot lower than the "50% of issues were self-created" from last time, but it is not zero, and the mistakes are subtler. Nothing in this session was as obvious as a syntax error. A rule that silently deletes another host's port forwards, or a renewal that unforwards a live port twice a day, are the kind of thing that looks completely fine in review and only shows up when you run it somewhere real.
 
-What I'd tell someone starting: keep saying no. The model is very fast at building whatever you agree to, which means agreeing too readily is the expensive mistake. And get it onto real hardware early, because that's where the bugs actually live.
+What I'd tell someone starting: keep saying no. The model is very fast at building whatever you agree to, which means agreeing too readily is the expensive mistake. And get it onto real hardware early, because that's where the bugs actually live. (i.e test it early)
