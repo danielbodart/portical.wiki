@@ -58,7 +58,7 @@ Estimated People Required (organic) 1.48
 ───────────────────────────────────────────────────────────────────────────────
 ```
 
-COCOMO reckons $93k and 5.6 months. It took 101 minutes. COCOMO was designed for Waterfall, with Agile I normally see it be 50% less time and cost.
+COCOMO reckons $93k and 5.6 months. It took 101 minutes. COCOMO was designed for Waterfall, with Agile I normally see it be 50% less time and cost. AI obviously throws this model out the window but it's still useful to compare the old world.
 
 A more useful comparison: 130 lines of Bash became 2,191 lines of TypeScript, plus 2,112 lines of tests. **That is 10x more code.** Some of that is real (no dependencies, three bugs fixed, cases the Bash version never handled), some is the natural verbosity of a typed language, and some is comments — 20% of the TypeScript is comment lines, because agents prefer that (I don't but I'm happy to let that go)
 
